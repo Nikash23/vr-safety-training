@@ -5,9 +5,10 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 [RequireComponent(typeof(XRSimpleInteractable))]
 public class EmergencyButton : MonoBehaviour
 {
-    [SerializeField] Light alarmLight;
+    [SerializeField] GameObject beaconRotor;
     [SerializeField] AudioSource alarmSound;
     [SerializeField] Renderer buttonRenderer;
+    [SerializeField] AlarmAtmosphere atmosphere;
 
     XRSimpleInteractable interactable;
     bool alarmOn;
@@ -15,6 +16,7 @@ public class EmergencyButton : MonoBehaviour
     void Awake()
     {
         interactable = GetComponent<XRSimpleInteractable>();
+        if (beaconRotor != null) beaconRotor.SetActive(false);
     }
 
     void OnEnable()
@@ -31,8 +33,11 @@ public class EmergencyButton : MonoBehaviour
     {
         alarmOn = !alarmOn;
 
-        if (alarmLight != null)
-            alarmLight.enabled = alarmOn;
+        if (atmosphere != null)
+            atmosphere.SetAlarm(alarmOn);
+
+        if (beaconRotor != null)
+            beaconRotor.SetActive(alarmOn);
 
         if (alarmSound != null)
         {
